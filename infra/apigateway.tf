@@ -22,13 +22,20 @@ resource "aws_apigatewayv2_stage" "default" {
   api_id      = aws_apigatewayv2_api.chat_api.id
   name        = "$default"
   auto_deploy = true
+
+  default_route_settings {
+    throttling_burst_limit = 10
+    throttling_rate_limit  = 5
+  }
+
+  tags = local.common_tags
 }
 
 resource "aws_lambda_permission" "allow_apigw" {
   statement_id  = "AllowExecutionFromAPIGateway"
-  action         = "lambda:InvokeFunction"
-  function_name  = aws_lambda_function.chatbot.function_name
-  principal      = "apigateway.amazonaws.com"
+  action        = "lambda:InvokeFunction"
+  function_name = aws_lambda_function.chatbot.function_name
+  principal     = "apigateway.amazonaws.com"
 
   source_arn = "${aws_apigatewayv2_api.chat_api.execution_arn}/*/*"
 }

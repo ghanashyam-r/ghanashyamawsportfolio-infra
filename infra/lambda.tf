@@ -1,6 +1,6 @@
 data "archive_file" "chatbot_zip" {
   type        = "zip"
-  source_file = "${path.module}/lambda/lambda_function.py"
+  source_dir  = "${path.module}/lambda"
   output_path = "${path.module}/lambda/chatbot.zip"
 }
 
@@ -14,7 +14,8 @@ resource "aws_lambda_function" "chatbot" {
   handler = "lambda_function.lambda_handler"
   runtime = "python3.13"
 
-  timeout = 10
+  memory_size = 512
+  timeout     = 30
 
   tags = local.common_tags
 }
