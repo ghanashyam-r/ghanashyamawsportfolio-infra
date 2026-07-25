@@ -1,6 +1,7 @@
 import json
 import logging
-
+from retriever import retrieve_documents
+from prompt_builder import build_prompt
 from bedrock_service import generate_response
 from validation import validate_message
 from config import CONTENT_TYPE
@@ -40,8 +41,18 @@ def lambda_handler(event, context):
                 })
             }
 
-        assistant_text = generate_response(user_message)
+        portfolio_context = retrieve_documents()
 
+        if not portfolio_context:
+            raise Exception("No portfolio documents found in S3.")
+        
+        prompt = build_prompt(
+            portfolio_context=portfolio_context,
+            user_message=user_message
+        )
+
+        assistant_text = generate_response(prompt)
+        
         logger.info("Bedrock response received successfully")
 
         return {

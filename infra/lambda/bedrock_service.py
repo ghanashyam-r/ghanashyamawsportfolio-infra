@@ -1,3 +1,4 @@
+import logging
 import boto3
 
 from config import (
@@ -8,10 +9,13 @@ from config import (
 
 from prompts import SYSTEM_PROMPT
 
+logger = logging.getLogger()
+
 bedrock = boto3.client("bedrock-runtime")
 
 
-def generate_response(user_message):
+def generate_response(prompt):
+    logger.info("Invoking Bedrock")
 
     response = bedrock.converse(
         modelId=MODEL_ID,
@@ -29,7 +33,7 @@ def generate_response(user_message):
                 "role": "user",
                 "content": [
                     {
-                        "text": user_message
+                        "text": prompt
                     }
                 ]
             }
