@@ -1,14 +1,10 @@
-data "archive_file" "chatbot_zip" {
-  type        = "zip"
-  source_dir  = "${path.module}/lambda"
-  output_path = "${path.module}/lambda/chatbot.zip"
-}
+
 
 resource "aws_lambda_function" "chatbot" {
   function_name = local.lambda_name
 
-  filename         = data.archive_file.chatbot_zip.output_path
-  source_code_hash = data.archive_file.chatbot_zip.output_base64sha256
+  filename         = "${path.module}/lambda/chatbot.zip"
+  source_code_hash = filebase64sha256("${path.module}/lambda/chatbot.zip")
 
   role    = aws_iam_role.lambda_exec.arn
   handler = "lambda_function.lambda_handler"

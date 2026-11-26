@@ -1,11 +1,35 @@
-# Terraform state — never commit these
+# Terraform state and working directories
 *.tfstate
-*.tfstate.backup
+*.tfstate.*
 .terraform/
-.terraform.lock.hcl
 
-# Real values — never commit
-terraform.tfvars
+# Terraform variable files — may contain secrets
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
 
-# Crash logs
+# Keep provider lock file under version control
+# .terraform.lock.hcl
+
+# Lambda generated deployment artefacts
+infra/lambda/package/
+infra/lambda/chatbot.zip
+infra/lambda/__pycache__/
+*.pyc
+
+# Python environments
+venv/
+.venv/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
 crash.log
+
+# OS files
+.DS_Store
+Thumbs.db

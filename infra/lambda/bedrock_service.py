@@ -15,6 +15,8 @@ bedrock = boto3.client("bedrock-runtime")
 
 
 def generate_response(prompt):
+    # Keep this exact text: the CloudWatch metric filter in monitoring.tf
+    # counts it to drive the Bedrock usage alarm.
     logger.info("Invoking Bedrock")
 
     response = bedrock.converse(
@@ -38,6 +40,17 @@ def generate_response(prompt):
                 ]
             }
         ]
+    )
+
+    # Log measurements only, never the prompt or the answer text.
+    usage = response.get("usage", {})
+
+    logger.info(
+        "Bedrock response: stop_reason=%s input_tokens=%s output_tokens=%s latency_ms=%s",
+        response.get("stopReason"),
+        usage.get("inputTokens"),
+        usage.get("outputTokens"),
+        response.get("metrics", {}).get("latencyMs")
     )
 
     return response["output"]["message"]["content"][0]["text"]

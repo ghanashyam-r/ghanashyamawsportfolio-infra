@@ -26,3 +26,9 @@ variable "bedrock_model_id" {
   type        = string
   default     = "anthropic.claude-3-haiku-20240307-v1:0"
 }
+
+variable "domain_name" {
+  description = "Custom domain for the portfolio (DNS hosted on Cloudflare)"
+  type        = string
+  default     = "ghanashyamr.com"
+}

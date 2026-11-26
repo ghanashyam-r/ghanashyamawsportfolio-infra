@@ -1,39 +1,32 @@
-# Professional Experience
+# Ghanashyam R – Professional Experience
 
-## Tata Consultancy Services
+## Ghanashyam's role at Tata Consultancy Services (TCS)
+- **Title:** Conversational AI Developer
+- **Company:** Tata Consultancy Services (TCS), Kochi, India
+- **Dates:** January 2025 – present
+- **Type:** full-time, on-site
 
-Role:
-Chatbot Developer
+Ghanashyam develops and improves enterprise conversational AI solutions at TCS. He designs and improves chatbot workflows, application logic and user interaction flows for an enterprise client.
 
-Duration:
-January 2025 – Present
+## Ghanashyam's achievements at TCS
+- **Chatbot reliability:** reduced daily chatbot flow stoppages by more than 50% by diagnosing and fixing critical conversational-flow issues.
+- **Conversation data pipelines:** built Python workflows that turn raw chatbot conversation exports into structured, session-level datasets. The workflows handle about 150,000 rows of conversation exports per day and support analysis across more than 10,000 chatbot sessions.
+- **LLM-ready data:** designed optimised, LLM-ready conversational data exports, so the client can analyse its chatbot interactions with the LLM tools of its choice.
+- **Customer conversation intelligence concept:** developed and presented a concept to the client for an AI-assisted system that would draw business insights from historical chatbot conversations, such as customer needs, recurring issues and business opportunities. This was a concept and presentation, not a deployed product.
+- **Reporting:** redesigned the weekly and monthly chatbot performance report templates to make them clearer and easier to use. The client gave positive feedback.
 
-Responsibilities:
+## Technologies Ghanashyam uses at TCS
+Ghanashyam's work at TCS uses Python, JavaScript, conversational AI and chatbot workflow tools, and data processing and transformation.
 
-- Design, develop and enhance enterprise chatbot workflows.
-- Create customer-facing conversational use cases.
-- Resolve chatbot flow issues and improve conversation quality.
-- Improve chatbot reliability by reducing daily flow failures by more than 50%.
-- Develop chatbot use cases supporting over 1,000 monthly users.
-- Collaborate with senior developers, business analysts and client stakeholders to understand business requirements and deliver practical technical solutions.
-- Redesign weekly and monthly reporting templates to improve business visibility.
-- Identify opportunities to improve chatbot performance and customer experience.
+## What Ghanashyam learned at TCS
+At TCS, Ghanashyam learned to debug conversational systems in a live client environment. He also learned to handle large, messy interaction data, and to turn data into reports and proposals that a client can act on.
 
-Technologies Used:
+## Ghanashyam's internship at IROV Technologies
+- **Title:** Embedded Systems Intern
+- **Company:** IROV Technologies Private Limited, Kalamassery, Kerala
+- **Dates:** October 2023 – April 2024 (about 7 months)
 
-- Enterprise Conversational AI Platform
-- Python
-- JSON
-- REST APIs
-- Git
+At IROV, Ghanashyam worked in a four-person engineering team on an Autonomous Surface Vehicle (ASV) built on the Robot Operating System (ROS). He helped integrate payloads for bathymetry, mapping and charting, and contributed to simulation and implementation work on autonomous navigation and obstacle avoidance.
 
-Key Achievements:
-
-- Reduced chatbot flow failures by more than 50%.
-- Delivered production chatbot features used by more than 1,000 users every month.
-- Contributed technical recommendations that improved customer experience.
-- Improved reporting quality for client stakeholders.
-
-Lessons Learned:
-
-Working in an enterprise environment has taught me the importance of writing maintainable software, collaborating across teams, understanding business requirements and delivering solutions that create measurable value.
+## Ghanashyam's total experience
+Ghanashyam has worked full-time at TCS since January 2025, which is nearly two years as of late 2026. Before that, he completed a 7-month engineering internship at IROV Technologies (October 2023 – April 2024).

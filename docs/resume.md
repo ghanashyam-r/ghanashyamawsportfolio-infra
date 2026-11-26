@@ -1,111 +1,45 @@
-# Ghanashyam R
+# Ghanashyam R – Resume Summary
 
-## About
+## Ghanashyam's background in one paragraph
+Ghanashyam R is a Conversational AI Developer at Tata Consultancy Services (TCS) in Kochi, India, working on enterprise chatbots since January 2025. He reduced daily chatbot flow stoppages by more than 50%, and built Python workflows that process about 150,000 rows of conversation exports per day across more than 10,000 sessions. He designed, built and deployed a live serverless RAG chatbot on AWS (https://ghanashyamr.com) using Amazon Bedrock, Lambda, API Gateway, CloudFront and Terraform. He is AWS Solutions Architect – Associate certified and is moving towards customer-facing AI engineering roles such as Forward Deployed Engineer.
 
-Chatbot Developer with 1.5+ years of experience at Tata Consultancy Services (TCS), contributing to enterprise conversational AI solutions. Passionate about Cloud Computing, Infrastructure as Code, Serverless Architecture and Generative AI.
+## Ghanashyam's experience summary
+- **Tata Consultancy Services, Kochi – Conversational AI Developer, January 2025 – present**
+  - Develops and improves enterprise chatbot workflows, application logic and user interaction flows.
+  - Reduced daily chatbot flow stoppages by more than 50%.
+  - Built Python workflows that process about 150,000 rows of conversation exports per day (10,000+ sessions).
+  - Presented an AI-assisted customer conversation intelligence concept to the client.
+  - Redesigned weekly and monthly reporting templates; the client gave positive feedback.
+- **IROV Technologies, Kalamassery – Embedded Systems Intern, October 2023 – April 2024**
+  - Worked in a four-person team on a ROS-based Autonomous Surface Vehicle.
+  - Worked on payload integration (bathymetry, mapping, charting) and on navigation and obstacle avoidance.
 
-Currently building cloud-native applications using AWS and Terraform while working towards becoming a Cloud and AI Engineer.
+## Ghanashyam's projects summary
+- **Cloud-Native AI Portfolio Platform (live):** Next.js on S3 and CloudFront, API Gateway, Python Lambda, a Bedrock Knowledge Base, Nova Micro and Terraform. Runs at close to zero cost.
+- **CrimeCast:** crime-category prediction on Los Angeles crime data. About 95.6% accuracy with XGBoost.
+- **Library Management System:** Flask, Vue.js, SQLite, Redis and Celery. Multi-user, with role-based access.
+- **AWS Cloud Resume Challenge:** S3, CloudFront, Lambda, API Gateway and DynamoDB.
+- **Smaller projects:** Movie Recommendation System; Grocery Store app built with Flask.
 
----
+## Ghanashyam's skills summary
+- **Cloud:** AWS (Lambda, API Gateway, S3, CloudFront, CloudWatch, SNS, DynamoDB, IAM)
+- **Infrastructure as Code:** Terraform
+- **Generative AI:** Amazon Bedrock, Knowledge Bases, RAG, prompt engineering, conversational AI
+- **Programming:** Python, JavaScript, TypeScript, Java, C, SQL
+- **Web:** Next.js, Flask, Vue.js
+- **Machine learning:** scikit-learn, XGBoost, Pandas, NumPy
+- **Tools:** Git, Linux
 
-# Professional Experience
+## Ghanashyam's education and certifications summary
+- **Education:**
+  - Bachelor of Science in Data Science and Applications, IIT Madras (2021–2025)
+  - B.Tech in Electrical and Electronics Engineering, Government Engineering College, Thrissur (2024), with a Minor in Machine Learning
+- **Certifications:**
+  - AWS Certified Solutions Architect – Associate
+  - AWS Certified AI Practitioner
+  - AWS Certified Cloud Practitioner
+  - Claude Certified Associate, Developer and Architect – Foundations (Anthropic)
+  - AWS Partner Network AWS FDE Validation (2026)
 
-## Tata Consultancy Services (TCS)
-
-**Role:** Chatbot Developer
-
-**Duration:** January 2025 – Present
-
-- Designed, developed and enhanced enterprise chatbot workflows supporting over 1,000 monthly users.
-- Reduced chatbot flow failures by more than 50% while improving customer experience.
-- Collaborated with developers, business analysts and client stakeholders to deliver practical business solutions.
-
----
-
-## IROV Technologies Pvt. Ltd.
-
-Embedded Systems Intern
-
-Worked on an Autonomous Surface Vehicle integrating ROS-based software with onboard payloads.
-
----
-
-# Education
-
-## Government Engineering College, Thrissur
-
-Bachelor of Technology
-
-Electrical and Electronics Engineering
-
-Minor in Machine Learning
-
-Graduated: 2024
-
----
-
-## IIT Madras
-
-Bachelor of Science
-
-Data Science and Applications
-
-2021 – 2025
-
----
-
-# Major Projects
-
-- Cloud-Native AI Portfolio Platform
-- CrimeCast
-- Library Management System
-- Movie Recommendation System
-
----
-
-# Technical Skills
-
-Cloud
-
-- AWS
-- Terraform
-- Bedrock
-- Lambda
-- API Gateway
-- CloudFront
-- S3
-- IAM
-- CloudWatch
-
-Programming
-
-- Python
-- Java
-- C
-
-Web
-
-- Flask
-- Vue.js
-
-Infrastructure
-
-- Git
-- Linux
-- Docker
-- Kubernetes
-
----
-
-# Certifications
-
-- AWS Certified Solutions Architect – Associate
-- AWS Certified AI Practitioner
-- AWS Certified Cloud Practitioner
-- Oracle Cloud Infrastructure Generative AI Certified Professional
-
----
-
-# Career Goal
-
-To transition into a Cloud and AI Engineering role by building scalable cloud-native applications using AWS, Infrastructure as Code and Generative AI technologies.
+## How to contact Ghanashyam
+Email gshyamsr@gmail.com or LinkedIn https://www.linkedin.com/in/ghanashyam-r-.

@@ -21,3 +21,15 @@ output "chat_api_url" {
   description = "HTTP API endpoint"
   value       = aws_apigatewayv2_stage.default.invoke_url
 }
+
+output "acm_validation_records" {
+  description = "Add these CNAME records in Cloudflare (DNS only) to validate the certificate"
+  value = {
+    for o in aws_acm_certificate.site.domain_validation_options :
+    o.domain_name => {
+      name  = o.resource_record_name
+      type  = o.resource_record_type
+      value = o.resource_record_value
+    }
+  }
+}

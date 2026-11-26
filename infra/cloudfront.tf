@@ -5,10 +5,31 @@ resource "aws_cloudfront_origin_access_control" "site" {
   signing_protocol                  = "sigv4"
 }
 
+# Maps clean URLs such as /chat to the files the Next.js static export
+# produces (/chat.html). Paths with a file extension pass through unchanged.
+resource "aws_cloudfront_function" "rewrite_html" {
+  name    = "${var.project}-rewrite-html-${var.env}"
+  runtime = "cloudfront-js-2.0"
+  comment = "Map clean URLs like /chat to /chat.html for the Next.js static export"
+  publish = true
+
+  code = <<-EOT
+    function handler(event) {
+      var request = event.request;
+      var uri = request.uri;
+      if (uri.length > 1 && uri.endsWith('/')) { uri = uri.slice(0, -1); }
+      var last = uri.split('/').pop();
+      if (uri !== '/' && last.indexOf('.') === -1) { request.uri = uri + '.html'; }
+      else { request.uri = uri; }
+      return request;
+    }
+  EOT
+}
+
 resource "aws_cloudfront_distribution" "site" {
   enabled             = true
   default_root_object = "index.html"
-
+  aliases = [var.domain_name, "www.${var.domain_name}"]
   origin {
     domain_name              = aws_s3_bucket.site.bucket_regional_domain_name
     origin_id                = "S3-${local.site_bucket_name}"
@@ -65,18 +86,25 @@ resource "aws_cloudfront_distribution" "site" {
     min_ttl     = 0
     default_ttl = 3600
     max_ttl     = 86400
+
+    function_association {
+      event_type   = "viewer-request"
+      function_arn = aws_cloudfront_function.rewrite_html.arn
+    }
   }
 
+  # Missing pages return the real 404 page with a real 404 status.
+  # (A private S3 bucket answers 403 for a missing object.)
   custom_error_response {
     error_code         = 403
-    response_code      = 200
-    response_page_path = "/index.html"
+    response_code      = 404
+    response_page_path = "/404.html"
   }
 
   custom_error_response {
     error_code         = 404
-    response_code      = 200
-    response_page_path = "/index.html"
+    response_code      = 404
+    response_page_path = "/404.html"
   }
 
   restrictions {
@@ -86,7 +114,9 @@ resource "aws_cloudfront_distribution" "site" {
   }
 
   viewer_certificate {
-    cloudfront_default_certificate = true
+    acm_certificate_arn      = aws_acm_certificate_validation.site.certificate_arn
+    ssl_support_method       = "sni-only"
+    minimum_protocol_version = "TLSv1.2_2021"
   }
 
   tags = local.common_tags
