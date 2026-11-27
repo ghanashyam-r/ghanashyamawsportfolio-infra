@@ -63,7 +63,6 @@ flowchart LR
         ├── formatter.py       # Markdown cleanup, keeps URLs visible
         ├── validation.py      # Type and length checks
         ├── config.py          # Model ID, limits, Knowledge Base ID
-        ├── retriever.py       # Legacy S3 loader (unused)
         ├── build.sh           # Builds chatbot.zip
         └── requirements.txt   # Pinned boto3/botocore
 ```

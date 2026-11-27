@@ -13,5 +13,12 @@ resource "aws_lambda_function" "chatbot" {
   memory_size = 512
   timeout     = 30
 
+  environment {
+    variables = {
+      MODEL_ID          = var.bedrock_model_id
+      KNOWLEDGE_BASE_ID = var.knowledge_base_id
+    }
+  }
+
   tags = local.common_tags
 }

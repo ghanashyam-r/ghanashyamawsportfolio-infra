@@ -22,9 +22,15 @@ variable "alert_email" {
 }
 
 variable "bedrock_model_id" {
-  description = "Bedrock model ID for chatbot — Phase 2"
+  description = "Bedrock model or inference profile ID the chatbot uses (passed to the Lambda as MODEL_ID)"
   type        = string
-  default     = "anthropic.claude-3-haiku-20240307-v1:0"
+  default     = "apac.amazon.nova-micro-v1:0"
+}
+
+variable "knowledge_base_id" {
+  description = "Bedrock Knowledge Base ID (created in the console; passed to the Lambda as KNOWLEDGE_BASE_ID)"
+  type        = string
+  default     = "ZKEB5K3SKB"
 }
 
 variable "domain_name" {
