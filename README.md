@@ -39,7 +39,7 @@ flowchart LR
 | Generation | Bedrock Converse API | `apac.amazon.nova-micro-v1:0` (cross-region inference profile) |
 | Data | DynamoDB | One on-demand table: per-visitor rate limits, chat logs, daily unique visitors; TTL expiry |
 | Monitoring | CloudWatch + SNS | Bedrock-call metric with a >200/hour alarm; billing alarms at $1 / $5 / $10 |
-| IaC | Terraform | S3 remote state with native locking; providers for ap-south-1 and us-east-1 |
+| IaC | Terraform | S3 remote state with native locking; providers for ap-south-1 and us-east-1. The Knowledge Base itself is created in the console, since the Terraform AWS provider doesn't support the managed type yet; its ID is passed in as a variable |
 | DNS | Cloudflare | DNS only (no proxy) |
 
 ## Repository structure
