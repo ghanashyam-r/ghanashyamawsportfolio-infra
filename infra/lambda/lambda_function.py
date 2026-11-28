@@ -2,13 +2,21 @@ import base64
 import json
 import logging
 import re
+import time
+import uuid
 
 from knowledge_base import retrieve_context
 from prompt_builder import build_prompt
 from bedrock_service import generate_response
 from formatter import format_response
 from validation import validate_message
-from config import CONTENT_TYPE
+from config import CONTENT_TYPE, NOT_FOUND_PHRASE
+from storage import (
+    get_visitor_hash,
+    record_visitor,
+    is_rate_limited,
+    log_conversation,
+)
 
 
 logger = logging.getLogger()
@@ -22,9 +30,32 @@ GREETING_PATTERN = re.compile(
     re.IGNORECASE,
 )
 
+GREETING_RESPONSE = (
+    "Hello! Welcome to Ghanashyam's AI Portfolio. "
+    "I can answer questions about Ghanashyam's professional experience, "
+    "AWS projects, technical skills, certifications, education, and career journey. "
+    "What would you like to know?"
+)
+
+NO_CONTEXT_RESPONSE = "I don't have information about that in Ghanashyam's portfolio."
+
+RATE_LIMITED_RESPONSE = "You've sent a lot of messages. Please try again in a little while."
+
+ERROR_RESPONSE = "Unable to process the request at this time."
+
 
 class BadRequest(ValueError):
     """Raised when the request body is not usable JSON."""
+
+
+def _response(status_code, payload):
+    return {
+        "statusCode": status_code,
+        "headers": {
+            "Content-Type": CONTENT_TYPE
+        },
+        "body": json.dumps(payload)
+    }
 
 
 def get_request_body(event):
@@ -56,6 +87,13 @@ def get_request_body(event):
 
 def lambda_handler(event, context):
 
+    started = time.time()
+    request_id = getattr(context, "aws_request_id", None) or str(uuid.uuid4())
+    user_message = None
+
+    def elapsed_ms():
+        return int((time.time() - started) * 1000)
+
     try:
 
         logger.info("Received chatbot request")
@@ -63,15 +101,7 @@ def lambda_handler(event, context):
         try:
             body = get_request_body(event)
         except BadRequest as error:
-            return {
-                "statusCode": 400,
-                "headers": {
-                    "Content-Type": CONTENT_TYPE
-                },
-                "body": json.dumps({
-                    "error": str(error)
-                })
-            }
+            return _response(400, {"error": str(error)})
 
         user_message = body.get("message", "")
 
@@ -80,36 +110,26 @@ def lambda_handler(event, context):
         valid, error = validate_message(user_message)
 
         if not valid:
+            user_message = None
+            return _response(400, {"error": error})
 
-            return {
-                "statusCode": 400,
-                "headers": {
-                    "Content-Type": CONTENT_TYPE
-                },
-                "body": json.dumps({
-                    "error": error
-                })
-            }
-        
-        
+        # Daily unique visitors (greetings count as a visit).
+        visitor_hash = get_visitor_hash(event)
+        record_visitor(visitor_hash)
+
         if GREETING_PATTERN.match(user_message):
+            return _response(200, {"response": GREETING_RESPONSE})
 
-            return {
-                "statusCode": 200,
-                "headers": {
-                    "Content-Type": CONTENT_TYPE
-                },
-                "body": json.dumps({
-                    "response": (
-                        "Hello! Welcome to Ghanashyam's AI Portfolio. "
-                        "I can answer questions about Ghanashyam's professional experience, "
-                        "AWS projects, technical skills, certifications, education, and career journey. "
-                        "What would you like to know?"
-                    )
-                })
-            }
+        # Only requests that reach the Knowledge Base and Bedrock count
+        # toward the per-visitor limit.
+        if is_rate_limited(visitor_hash):
+            log_conversation(
+                request_id, user_message, "rate_limited",
+                details={"latency_ms": elapsed_ms()}
+            )
+            return _response(429, {"error": RATE_LIMITED_RESPONSE})
 
-        portfolio_context = retrieve_context(user_message)
+        portfolio_context, retrieval_info = retrieve_context(user_message)
 
         if not portfolio_context:
 
@@ -117,38 +137,41 @@ def lambda_handler(event, context):
                 "Knowledge Base returned no relevant context"
             )
 
-            return {
-                "statusCode": 200,
-                "headers": {
-                    "Content-Type": CONTENT_TYPE
-                },
-                "body": json.dumps({
-                    "response":
-                    "I don't have information about that in Ghanashyam's portfolio."
-                })
-            }
+            log_conversation(
+                request_id, user_message, "no_context",
+                answer=NO_CONTEXT_RESPONSE,
+                details={**retrieval_info, "latency_ms": elapsed_ms()}
+            )
+
+            return _response(200, {"response": NO_CONTEXT_RESPONSE})
 
         prompt = build_prompt(
             portfolio_context=portfolio_context,
             user_message=user_message
         )
 
-        assistant_text = generate_response(prompt)
+        assistant_text, generation_info = generate_response(prompt)
         assistant_text = format_response(assistant_text)
 
         logger.info(
             "Portfolio response generated successfully"
         )
 
-        return {
-            "statusCode": 200,
-            "headers": {
-                "Content-Type": CONTENT_TYPE
-            },
-            "body": json.dumps({
-                "response": assistant_text
-            })
-        }
+        # The model may use a curly apostrophe, so compare loosely.
+        normalised = assistant_text.replace("’", "'").lower()
+        outcome = "not_found" if NOT_FOUND_PHRASE.lower() in normalised else "answered"
+
+        log_conversation(
+            request_id, user_message, outcome,
+            answer=assistant_text,
+            details={
+                **retrieval_info,
+                **generation_info,
+                "latency_ms": elapsed_ms(),
+            }
+        )
+
+        return _response(200, {"response": assistant_text})
 
     except Exception:
 
@@ -156,13 +179,9 @@ def lambda_handler(event, context):
             "Error processing chatbot request"
         )
 
-        return {
-            "statusCode": 500,
-            "headers": {
-                "Content-Type": CONTENT_TYPE
-            },
-            "body": json.dumps({
-                "error":
-                "Unable to process the request at this time."
-            })
-        }
+        log_conversation(
+            request_id, user_message, "error",
+            details={"latency_ms": elapsed_ms()}
+        )
+
+        return _response(500, {"error": ERROR_RESPONSE})

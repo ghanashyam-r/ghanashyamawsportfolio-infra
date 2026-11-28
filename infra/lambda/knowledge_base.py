@@ -17,6 +17,9 @@ def retrieve_context(user_message):
     """
     Retrieve relevant portfolio information from the
     Amazon Bedrock Managed Knowledge Base.
+
+    Returns (context_text, retrieval_info) where retrieval_info holds the
+    chunk count, top score and source file names (no chunk text).
     """
 
     logger.info("Retrieving context from Bedrock Knowledge Base")
@@ -61,4 +64,10 @@ def retrieve_context(user_message):
         sources
     )
 
-    return "\n\n".join(context_chunks)
+    retrieval_info = {
+        "chunks": len(context_chunks),
+        "top_score": max(scores) if scores else None,
+        "sources": sources,
+    }
+
+    return "\n\n".join(context_chunks), retrieval_info

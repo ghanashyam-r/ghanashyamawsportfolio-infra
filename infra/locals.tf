@@ -4,6 +4,7 @@ locals {
   cloudfront_oac_name = "${var.project}-oac-${var.env}"
   lambda_name         = "${var.project}-chatbot-${var.env}"
   api_name            = "${var.project}-api-${var.env}"
+  chat_table_name     = "${var.project}-chat-${var.env}"
 
   common_tags = {
     Project     = var.project

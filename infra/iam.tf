@@ -60,3 +60,21 @@ resource "aws_iam_role_policy" "lambda_bedrock" {
     ]
   })
 }
+
+resource "aws_iam_role_policy" "lambda_dynamodb" {
+  name = "${var.project}-lambda-dynamodb-${var.env}"
+  role = aws_iam_role.lambda_exec.id
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Sid    = "ChatTableWrite"
+      Effect = "Allow"
+      Action = [
+        "dynamodb:PutItem",
+        "dynamodb:UpdateItem"
+      ]
+      Resource = aws_dynamodb_table.chat.arn
+    }]
+  })
+}

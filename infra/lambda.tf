@@ -15,8 +15,12 @@ resource "aws_lambda_function" "chatbot" {
 
   environment {
     variables = {
-      MODEL_ID          = var.bedrock_model_id
-      KNOWLEDGE_BASE_ID = var.knowledge_base_id
+      MODEL_ID            = var.bedrock_model_id
+      KNOWLEDGE_BASE_ID   = var.knowledge_base_id
+      TABLE_NAME          = aws_dynamodb_table.chat.name
+      RATE_LIMIT_PER_HOUR = tostring(var.rate_limit_per_hour)
+      LOG_RETENTION_DAYS  = tostring(var.log_retention_days)
+      VISITOR_HASH_SECRET = var.visitor_hash_secret
     }
   }
 

@@ -58,17 +58,10 @@ resource "aws_cloudfront_distribution" "site" {
     target_origin_id       = "ApiGateway"
     viewer_protocol_policy = "redirect-to-https"
 
-    forwarded_values {
-      query_string = true
-
-      cookies {
-        forward = "all"
-      }
-    }
-
-    min_ttl     = 0
-    default_ttl = 0
-    max_ttl     = 0
+    # Never cache API responses; forward the visitor's IP (CloudFront-Viewer-Address)
+    # so the Lambda can rate-limit per visitor.
+    cache_policy_id          = data.aws_cloudfront_cache_policy.caching_disabled.id
+    origin_request_policy_id = aws_cloudfront_origin_request_policy.api.id
   }
   default_cache_behavior {
     allowed_methods        = ["GET", "HEAD"]
@@ -142,4 +135,31 @@ resource "aws_s3_bucket_policy" "site" {
       }
     }]
   })
+}
+# AWS-managed policy: no caching (TTL 0) for the /api/* behaviour.
+data "aws_cloudfront_cache_policy" "caching_disabled" {
+  name = "Managed-CachingDisabled"
+}
+
+# What CloudFront forwards to API Gateway on /api/*.
+# CloudFront-Viewer-Address is set by CloudFront itself (visitors can't fake it)
+# and carries the visitor's IP for per-visitor rate limiting.
+resource "aws_cloudfront_origin_request_policy" "api" {
+  name    = "${var.project}-api-${var.env}"
+  comment = "Forward viewer IP and content headers to the chat API"
+
+  cookies_config {
+    cookie_behavior = "none"
+  }
+
+  headers_config {
+    header_behavior = "whitelist"
+    headers {
+      items = ["CloudFront-Viewer-Address", "Content-Type"]
+    }
+  }
+
+  query_strings_config {
+    query_string_behavior = "all"
+  }
 }

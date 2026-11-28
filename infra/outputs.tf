@@ -33,3 +33,7 @@ output "acm_validation_records" {
     }
   }
 }
+output "chat_table_name" {
+  description = "DynamoDB table for chat logs, rate limits and daily visitors"
+  value       = aws_dynamodb_table.chat.name
+}

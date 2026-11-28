@@ -53,4 +53,12 @@ def generate_response(prompt):
         response.get("metrics", {}).get("latencyMs")
     )
 
-    return response["output"]["message"]["content"][0]["text"]
+    generation_info = {
+        "stop_reason": response.get("stopReason"),
+        "input_tokens": usage.get("inputTokens"),
+        "output_tokens": usage.get("outputTokens"),
+        "bedrock_latency_ms": response.get("metrics", {}).get("latencyMs"),
+    }
+
+    # Returns (answer_text, generation_info).
+    return response["output"]["message"]["content"][0]["text"], generation_info
